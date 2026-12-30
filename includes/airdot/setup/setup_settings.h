@@ -2097,7 +2097,7 @@ inline int load_sanitized_air_quality_level(float pm1, float pm25, float pm4, fl
 }
 
 // ---------------------------------------------------------------------------
-// Ship radar (aisstream.io AIS stream)
+// Ship radar (Open Waters AIS stream)
 // ---------------------------------------------------------------------------
 
 static constexpr uint32_t SHIP_RADAR_SETTINGS_PREF_KEY = 2918394901UL;
@@ -2106,7 +2106,7 @@ static constexpr uint32_t SHIP_RADAR_API_KEY_PREF_KEY = 2918394903UL;
 static constexpr uint8_t SHIP_RADAR_RANGE_DEFAULT_KM = 10;
 static constexpr uint8_t SHIP_RADAR_MAX_FAVORITES = 20;
 static constexpr size_t SHIP_RADAR_API_KEY_MIN_LENGTH = 16;
-static constexpr size_t SHIP_RADAR_API_KEY_MAX_LENGTH = 64;
+static constexpr size_t SHIP_RADAR_API_KEY_MAX_LENGTH = 512;
 
 enum ShipRadarLocationMode : uint8_t {
   SHIP_RADAR_LOCATION_DEVICE = 0,
@@ -2243,7 +2243,8 @@ inline bool ship_radar_api_key_is_valid(const char *key, size_t length) {
     return false;
   for (size_t i = 0; i < length; ++i) {
     const char c = key[i];
-    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_';
+    const bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' ||
+                    c == '.';
     if (!ok)
       return false;
   }

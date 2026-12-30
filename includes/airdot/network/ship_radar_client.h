@@ -1,6 +1,6 @@
 #pragma once
 
-// Ship radar data: a persistent aisstream.io subscription and a vessel cache.
+// Ship radar data: a persistent Open Waters AIS subscription and a vessel cache.
 //
 // AIS splits a vessel's data across messages. Positions arrive every few
 // seconds to minutes, but Class A static data (name, type) only every 6
@@ -41,7 +41,7 @@
 namespace AirDot::ship_radar {
 
 inline constexpr const char *TAG = "ship_radar";
-inline constexpr const char *STREAM_HOST = "stream.aisstream.io";
+inline constexpr const char *STREAM_HOST = "ais.openwaters.io";
 inline constexpr const char *STREAM_PATH = "/v0/stream";
 
 inline constexpr size_t MAX_VESSELS = 384;
@@ -52,7 +52,7 @@ inline constexpr float LABEL_REFERENCE_LENGTH_M = 200.0f;
 inline constexpr float LABEL_REFERENCE_SOG_KN = 20.0f;
 inline constexpr uint8_t MAX_FAVORITES = AirDot::onboarding::SHIP_RADAR_MAX_FAVORITES;
 
-// aisstream delivers at most about one position per vessel per minute, and in
+// The AIS feed delivers at most about one position per vessel per minute, and in
 // sparse coverage (Boston Harbor) gaps of 3-12 minutes are common, so vessels
 // last seen under way are kept longer than stationary ones.
 inline constexpr uint32_t DRAW_STALE_MS = 10UL * 60UL * 1000UL;         // Hide positions older than this...
@@ -397,7 +397,7 @@ inline MessageResult handle_message(const char *data, size_t length, uint32_t no
     return MessageResult::IGNORED;
   if (!document["error"].isNull()) {
     const char *error = document["error"] | "";
-    ESP_LOGW(TAG, "aisstream error: %s", error);
+    ESP_LOGW(TAG, "Open Waters AIS error: %s", error);
     return MessageResult::ERROR;
   }
   const char *type = document["MessageType"] | "";
@@ -476,7 +476,7 @@ inline void stream_task(void *) {
   };
   // server_closed: the server dropped a connection whose subscription it had
   // not confirmed, or sent an error message before confirming it; that is
-  // how aisstream answers an invalid key. Timeouts and local errors never
+  // how the server answers an invalid key. Timeouts and local errors never
   // count towards a key rejection.
   auto fail = [&](const char *reason, bool server_closed = false) {
     const bool was_confirmed = confirmed;

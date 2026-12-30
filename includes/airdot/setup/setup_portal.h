@@ -711,7 +711,7 @@ class SetupHandler : public AsyncWebHandler {
       if (ship_radar_api_key_is_valid(key)) {
         save_ship_radar_api_key(key);
       } else if (!key.empty()) {
-        ESP_LOGW("setup", "Ship radar: API key rejected (expected 16-64 letters, digits, '-' or '_'), keeping the stored key");
+        ESP_LOGW("setup", "Ship radar: API token rejected (expected Open Waters token starting with 'ak1.'), keeping the stored key");
       }
     }
   }

@@ -2254,9 +2254,16 @@ inline bool ship_radar_api_key_is_valid(const std::string &key) {
   return ship_radar_api_key_is_valid(key.c_str(), key.size());
 }
 
+// Open Waters AIS tokens are JWT-style and start with "ak1.".
+// Legacy aisstream.io keys do not have this prefix and no longer work.
+inline bool ship_radar_api_key_is_openwaters_format(const char *key) {
+  return key != nullptr && std::strncmp(key, "ak1.", 4) == 0;
+}
+
 inline void normalize_ship_radar_api_key_(ShipRadarApiKey &value) {
   value.key[SHIP_RADAR_API_KEY_MAX_LENGTH] = '\0';
-  if (!ship_radar_api_key_is_valid(value.key, std::strlen(value.key)))
+  if (!ship_radar_api_key_is_valid(value.key, std::strlen(value.key)) ||
+      !ship_radar_api_key_is_openwaters_format(value.key))
     value = ShipRadarApiKey{};
 }
 
@@ -2363,7 +2370,7 @@ inline const char *load_ship_radar_api_key() {
 inline bool has_ship_radar_api_key() { return load_ship_radar_api_key()[0] != '\0'; }
 inline void save_ship_radar_api_key(const std::string &key) {
   ShipRadarApiKey value{};
-  if (ship_radar_api_key_is_valid(key))
+  if (ship_radar_api_key_is_valid(key) && ship_radar_api_key_is_openwaters_format(key.c_str()))
     std::memcpy(value.key, key.data(), key.size());
   save_ship_radar_preference_(ship_radar_api_key_pref_(), SHIP_RADAR_API_KEY_PREF_KEY, value);
 }

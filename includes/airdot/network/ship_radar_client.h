@@ -71,6 +71,9 @@ inline constexpr uint32_t AUTH_RETRY_MS = 15UL * 60UL * 1000UL;
 // TLS 1.3 handshakes with certificate-bundle verification peak around 6 KB;
 // the stack is in PSRAM, so leave generous headroom.
 inline constexpr uint32_t TASK_STACK_BYTES = 16384;
+inline constexpr size_t SUBSCRIPTION_BUFFER_BYTES = AirDot::onboarding::SHIP_RADAR_API_KEY_MAX_LENGTH + 384;
+// 170 bytes of fixed JSON plus at most 159 of bounding boxes (see build_subscription).
+static_assert(SUBSCRIPTION_BUFFER_BYTES > AirDot::onboarding::SHIP_RADAR_API_KEY_MAX_LENGTH + 170 + 159);
 inline constexpr uint32_t STABLE_CONNECTION_MS = 3UL * 60UL * 1000UL;  // Backoff resets only after this.
 inline constexpr uint32_t DEFLATE_RETRY_MS = 60UL * 60UL * 1000UL;
 inline constexpr uint8_t MESSAGES_PER_YIELD = 16;
@@ -466,7 +469,10 @@ inline void stream_task(void *) {
   uint8_t unconfirmed_closes = 0, messages_since_yield = 0;
   char auth_blocked_key[sizeof(active.key)]{};
   char connected_key[sizeof(active.key)]{};
-  char subscription[512];
+  // The key can be up to SHIP_RADAR_API_KEY_MAX_LENGTH characters; the rest
+  // of the JSON (message types and two bounding boxes) is about 260. Static:
+  // there is a single stream task, and this keeps it off the task stack.
+  static char subscription[SUBSCRIPTION_BUFFER_BYTES];
 
   auto disconnect = [&](bool polite) {
     if (socket.connected() && polite) socket.send_close();
@@ -502,8 +508,12 @@ inline void stream_task(void *) {
     const int length = build_subscription(subscription, sizeof(subscription), active.key, active.latitude,
                                           active.longitude, active.range_km);
     last_subscribe_ms = esphome::millis();
-    return length > 0 && static_cast<size_t>(length) < sizeof(subscription) &&
-           socket.send_text(subscription, static_cast<size_t>(length));
+    if (length <= 0 || static_cast<size_t>(length) >= sizeof(subscription)) {
+      ESP_LOGE(TAG, "Subscription message (%d bytes) does not fit its %u-byte buffer", length,
+               static_cast<unsigned>(sizeof(subscription)));
+      return false;
+    }
+    return socket.send_text(subscription, static_cast<size_t>(length));
   };
 
   for (;;) {

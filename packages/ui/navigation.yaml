@@ -95,14 +95,9 @@ script:
             snooze_hazard_sound();
           }
 
-          const bool manual_time_available =
-              AirDot::onboarding::load_manual_time_enabled() &&
-              id(sntp_time).utcnow().is_valid();
           const bool time_page_available =
-              manual_time_available ||
-              (AirDot::onboarding::has_saved_wifi_settings() &&
-               (AirDot::onboarding::load_time_server_enabled() ||
-                AirDot::onboarding::load_weather_enabled()));
+              AirDot::onboarding::has_saved_wifi_settings() &&
+              AirDot::onboarding::load_weather_enabled();
           const bool flight_radar_page_available =
               AirDot::onboarding::has_saved_wifi_settings() &&
               AirDot::onboarding::load_flight_radar_enabled();

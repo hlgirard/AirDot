@@ -54,14 +54,9 @@ select:
             return;
           }
 
-          if (*requested == 1) {
-            const bool manual_time_available = AirDot::onboarding::load_manual_time_enabled() &&
-                id(sntp_time).utcnow().is_valid();
-            const bool online_time_available = AirDot::onboarding::has_saved_wifi_settings() &&
-                (AirDot::onboarding::load_time_server_enabled() || AirDot::onboarding::load_weather_enabled());
-            if (!manual_time_available && !online_time_available)
-              return;
-          }
+          if (*requested == 1 &&
+              (!AirDot::onboarding::has_saved_wifi_settings() || !AirDot::onboarding::load_weather_enabled()))
+            return;
           if (*requested == 2 &&
               (!AirDot::onboarding::has_saved_wifi_settings() || !AirDot::onboarding::load_flight_radar_enabled())) {
             return;

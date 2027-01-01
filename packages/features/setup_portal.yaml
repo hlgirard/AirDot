@@ -782,14 +782,9 @@ interval:
       - if:
           condition:
             lambda: |-
-                  const bool manual_time_available =
-                      AirDot::onboarding::load_manual_time_enabled() &&
-                      id(sntp_time).utcnow().is_valid();
                   const bool time_page_available =
-                      manual_time_available ||
-                      (AirDot::onboarding::has_saved_wifi_settings() &&
-                       (AirDot::onboarding::load_time_server_enabled() ||
-                        AirDot::onboarding::load_weather_enabled()));
+                      AirDot::onboarding::has_saved_wifi_settings() &&
+                      AirDot::onboarding::load_weather_enabled();
                   return id(time_page)->is_showing() && !time_page_available;
           then:
             - lambda: |-

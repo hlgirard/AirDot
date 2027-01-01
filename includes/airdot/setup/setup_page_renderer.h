@@ -2110,7 +2110,7 @@ class SetupPageRenderer {
     html += text.ship_radar_api_key_label;
     html += R"html(</label>
                   <div class="password-control">
-                    <input id="ship_radar_api_key" name="ship_radar_api_key" type="password" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="64" pattern="[A-Za-z0-9_\-]{16,64}" data-invalid-message=")html";
+                    <input id="ship_radar_api_key" name="ship_radar_api_key" type="password" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="512" pattern="[A-Za-z0-9_\-\.]{16,512}" data-invalid-message=")html";
     html += html_escape_(text.ship_radar_api_key_invalid);
     html += R"html(" data-i18n-placeholder=")html";
     html += ship_radar_key_saved ? "ship_radar_api_key_saved_placeholder" : "ship_radar_api_key_placeholder";
@@ -3120,7 +3120,7 @@ class SetupPageRenderer {
               if (!shipRadarKeyInput) return true;
               const trimmed = shipRadarKeyInput.value.trim();
               if (trimmed !== shipRadarKeyInput.value) shipRadarKeyInput.value = trimmed;
-              const valid = shipRadarKeyInput.disabled || trimmed === "" || /^[A-Za-z0-9_-]{16,64}$/.test(trimmed);
+              const valid = shipRadarKeyInput.disabled || trimmed === "" || /^[A-Za-z0-9_\-\.]{16,512}$/.test(trimmed);
               shipRadarKeyInput.setCustomValidity(valid ? "" : (shipRadarKeyInput.dataset.invalidMessage || "Invalid API key"));
               return valid;
             }

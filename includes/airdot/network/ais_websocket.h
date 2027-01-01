@@ -1,10 +1,10 @@
 #pragma once
 
-// Minimal RFC 6455 WebSocket client over esp_tls, for the aisstream.io feed.
+// Minimal RFC 6455 WebSocket client over esp_tls, for the Open Waters AIS feed.
 //
 // IDF's transport_ws / esp_websocket_client discard the RSV1 bit and do not
 // expose the handshake response headers, so they cannot use permessage-deflate
-// (RFC 7692). aisstream applies bandwidth limits to uncompressed connections,
+// (RFC 7692). The AIS feed applies bandwidth limits to uncompressed connections,
 // so this client negotiates deflate with no context takeover and inflates
 // each message with the ROM tinfl decoder.
 //
@@ -36,7 +36,7 @@ inline constexpr size_t MESSAGE_BUFFER_BYTES = 16UL * 1024UL;
 inline constexpr size_t INFLATE_BUFFER_BYTES = 32UL * 1024UL;
 inline constexpr size_t HANDSHAKE_BYTES = 2048;
 inline constexpr uint32_t CONNECT_TIMEOUT_MS = 10000;
-// aisstream's upgrade response was observed to take 6-14 s.
+// The server's upgrade response was observed to take 6-14 s.
 inline constexpr uint32_t HANDSHAKE_TIMEOUT_MS = 30000;
 inline constexpr int READ_TIMEOUT_MS = 500;
 inline constexpr uint32_t WRITE_TIMEOUT_MS = 5000;
@@ -279,7 +279,7 @@ class Socket {
 
     if (std::strncmp(headers, "HTTP/1.1 101", 12) != 0) return ConnectError::HANDSHAKE;
 
-    // Sec-WebSocket-Accept is not checked: aisstream's front proxy returns a
+    // Sec-WebSocket-Accept is not checked: the server's front proxy returns a
     // value that does not match the RFC 6455 hash of our key (observed with
     // several clients). TLS already authenticates the server; the 101 status
     // and the extension negotiation below are what matter.

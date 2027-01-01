@@ -1,4 +1,4 @@
-# Ship radar: AIS vessels from aisstream.io over a coastline map.
+# Ship radar: AIS vessels from Open Waters AIS over a coastline map.
 #
 # The AIS stream runs whenever the feature is enabled (not only while the page
 # is showing): Class B vessels send their name and type only every 6 minutes,

@@ -644,6 +644,144 @@ inline const char *connection_location_text(bool outdoor, UiLanguage language) {
     }
 }
 
+inline const char *ship_radar_key_missing_text(UiLanguage language) {
+  switch (language) {
+    case UiLanguage::EN:
+      return "AIS API key missing";
+    case UiLanguage::DE:
+      return "AIS-API-Schlüssel fehlt";
+    case UiLanguage::NL:
+      return "AIS API-sleutel ontbreekt";
+    case UiLanguage::FR:
+      return "Clé API AIS manquante";
+    case UiLanguage::HU:
+      return "Hiányzó AIS API-kulcs";
+    case UiLanguage::CS:
+      return "Chybí klíč API AIS";
+    case UiLanguage::IT:
+      return "Chiave API AIS mancante";
+    case UiLanguage::RO:
+      return "Lipsește cheia API AIS";
+    default:
+      return "AIS API key missing";
+  }
+}
+
+inline const char *ship_radar_location_missing_text(UiLanguage language) {
+  switch (language) {
+    case UiLanguage::EN:
+      return "Location missing";
+    case UiLanguage::DE:
+      return "Standort fehlt";
+    case UiLanguage::NL:
+      return "Locatie ontbreekt";
+    case UiLanguage::FR:
+      return "Position manquante";
+    case UiLanguage::HU:
+      return "Hiányzó helyadat";
+    case UiLanguage::CS:
+      return "Chybí poloha";
+    case UiLanguage::IT:
+      return "Posizione mancante";
+    case UiLanguage::RO:
+      return "Lipsește locația";
+    default:
+      return "Location missing";
+  }
+}
+
+inline const char *ship_radar_offline_text(UiLanguage language) {
+  switch (language) {
+    case UiLanguage::EN:
+      return "Offline";
+    case UiLanguage::DE:
+      return "Offline";
+    case UiLanguage::NL:
+      return "Offline";
+    case UiLanguage::FR:
+      return "Hors ligne";
+    case UiLanguage::HU:
+      return "Offline";
+    case UiLanguage::CS:
+      return "Offline";
+    case UiLanguage::IT:
+      return "Offline";
+    case UiLanguage::RO:
+      return "Offline";
+    default:
+      return "Offline";
+  }
+}
+
+inline const char *ship_radar_connecting_text(UiLanguage language) {
+  switch (language) {
+    case UiLanguage::EN:
+      return "Connecting...";
+    case UiLanguage::DE:
+      return "Verbinde...";
+    case UiLanguage::NL:
+      return "Verbinden...";
+    case UiLanguage::FR:
+      return "Connexion...";
+    case UiLanguage::HU:
+      return "Csatlakozás...";
+    case UiLanguage::CS:
+      return "Připojování...";
+    case UiLanguage::IT:
+      return "Connessione...";
+    case UiLanguage::RO:
+      return "Conectare...";
+    default:
+      return "Connecting...";
+  }
+}
+
+inline const char *ship_radar_reconnecting_text(UiLanguage language) {
+  switch (language) {
+    case UiLanguage::EN:
+      return "Reconnecting...";
+    case UiLanguage::DE:
+      return "Neuverbindung...";
+    case UiLanguage::NL:
+      return "Opnieuw verbinden...";
+    case UiLanguage::FR:
+      return "Reconnexion...";
+    case UiLanguage::HU:
+      return "Újracsatlakozás...";
+    case UiLanguage::CS:
+      return "Opětovné připojování...";
+    case UiLanguage::IT:
+      return "Riconnessione...";
+    case UiLanguage::RO:
+      return "Reconectare...";
+    default:
+      return "Reconnecting...";
+  }
+}
+
+inline const char *ship_radar_key_rejected_text(UiLanguage language) {
+  switch (language) {
+    case UiLanguage::EN:
+      return "AIS API key rejected";
+    case UiLanguage::DE:
+      return "AIS-API-Schlüssel abgelehnt";
+    case UiLanguage::NL:
+      return "AIS API-sleutel geweigerd";
+    case UiLanguage::FR:
+      return "Clé API AIS refusée";
+    case UiLanguage::HU:
+      return "AIS API-kulcs elutasítva";
+    case UiLanguage::CS:
+      return "Klíč API AIS odmítnut";
+    case UiLanguage::IT:
+      return "Chiave API AIS rifiutata";
+    case UiLanguage::RO:
+      return "Cheie API AIS respinsă";
+    default:
+      return "AIS API key rejected";
+  }
+}
+
 inline const char *date_format_text(UiLanguage language) {
   switch (language) {
     case UiLanguage::EN:
@@ -1287,6 +1425,37 @@ struct SetupPageText {
   const char *flight_radar_traffic_label;
   const char *flight_radar_traffic_all_label;
   const char *flight_radar_traffic_military_label;
+  const char *ship_radar_title;
+  const char *ship_radar_note;
+  const char *ship_radar_enabled_title;
+  const char *ship_radar_enabled_description;
+  const char *ship_radar_api_key_label;
+  const char *ship_radar_api_key_placeholder;
+  const char *ship_radar_api_key_saved_placeholder;
+  const char *ship_radar_api_key_clear_label;
+  const char *ship_radar_range_label;
+  const char *ship_radar_location_label;
+  const char *ship_radar_location_device_label;
+  const char *ship_radar_location_custom_label;
+  const char *ship_radar_latitude_label;
+  const char *ship_radar_longitude_label;
+  const char *ship_radar_categories_label;
+  const char *ship_radar_cat_cargo_label;
+  const char *ship_radar_cat_tanker_label;
+  const char *ship_radar_cat_passenger_label;
+  const char *ship_radar_cat_fishing_label;
+  const char *ship_radar_cat_pleasure_label;
+  const char *ship_radar_cat_service_label;
+  const char *ship_radar_cat_high_speed_label;
+  const char *ship_radar_cat_other_label;
+  const char *ship_radar_favorites_label;
+  const char *ship_radar_favorites_help;
+  const char *ship_radar_favorites_invalid;
+  const char *ship_radar_coordinates_help;
+  const char *ship_radar_coordinates_invalid;
+  const char *ship_radar_api_key_invalid;
+  const char *ship_radar_alert_title;
+  const char *ship_radar_alert_description;
   const char *weather_title;
   const char *weather_note;
   const char *weather_sync_title;
@@ -1323,6 +1492,7 @@ struct SetupPageText {
   const char *auto_page_screen_time_weather_label;
   const char *auto_page_screen_flight_radar_label;
   const char *auto_page_screen_weather_radar_label;
+  const char *auto_page_screen_ship_radar_label;
   const char *auto_page_screen_pm1_label;
   const char *auto_page_screen_pm25_label;
   const char *auto_page_screen_pm4_label;
@@ -1534,6 +1704,37 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Traffic",
         "All aircraft",
         "Military only",
+        "Ship radar",
+        "Shows AIS vessels from Open Waters AIS around a location on a coastline map. Requires a free Open Waters API token.",
+        "Ship radar",
+        "Show nearby ships. Keeps a connection to Open Waters AIS open while enabled so vessel names and types can be collected.",
+        "Open Waters API token",
+        "Paste your API token",
+        "Saved. Leave blank to keep it.",
+        "Remove saved token",
+        "Radius",
+        "Location",
+        "Device location",
+        "Custom",
+        "Latitude",
+        "Longitude",
+        "Vessel types",
+        "Cargo",
+        "Tanker",
+        "Passenger",
+        "Fishing",
+        "Sailing and pleasure",
+        "Tug and service",
+        "High-speed craft",
+        "Other and unknown",
+        "Favorite vessels (MMSI)",
+        "Up to 20 nine-digit MMSI numbers, separated by commas. Favorites are drawn in gold and are tracked only inside the radius.",
+        "Enter nine-digit MMSI numbers separated by commas, at most 20.",
+        "Decimal degrees, for example 42.3601 and -71.0589. Latitudes south of the equator and longitudes west of Greenwich are negative.",
+        "Enter decimal degrees: latitude from -90 to 90, longitude from -180 to 180, up to 7 decimals.",
+        "API tokens are 16 to 512 letters, digits, hyphens, underscores or dots. Check for extra characters.",
+        "Show radar on departure",
+        "Switch the display to the ship radar when a favorite vessel that was stopped or out of range gets under way.",
         "Weather",
         "Show local outdoor weather on the display.",
         "Weather updates",
@@ -1570,6 +1771,7 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Time & weather",
         "Flight radar",
         "Rain radar",
+        "Ship radar",
         "PM1",
         "PM2.5",
         "PM4",
@@ -1679,6 +1881,37 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Verkehr",
         "Alle Flugzeuge",
         "Nur Militär",
+        "Schiffsradar",
+        "Zeigt AIS-Schiffe von Open Waters AIS rund um einen Standort auf einer Küstenkarte. Erfordert ein kostenloses Open Waters API-Token.",
+        "Schiffsradar",
+        "Zeige Schiffe in der Nähe. Solange aktiviert, bleibt eine Verbindung zu Open Waters AIS offen, damit Schiffsnamen und -typen gesammelt werden können.",
+        "Open Waters API-Token",
+        "API-Token einfügen",
+        "Gespeichert. Leer lassen, um es zu behalten.",
+        "Gespeichertes Token entfernen",
+        "Radius",
+        "Standort",
+        "Gerätestandort",
+        "Benutzerdefiniert",
+        "Breitengrad",
+        "Längengrad",
+        "Schiffstypen",
+        "Frachter",
+        "Tanker",
+        "Passagierschiffe",
+        "Fischerei",
+        "Segel- und Sportboote",
+        "Schlepper und Dienstfahrzeuge",
+        "Hochgeschwindigkeitsfahrzeuge",
+        "Sonstige und unbekannte",
+        "Lieblingsschiffe (MMSI)",
+        "Bis zu 20 neunstellige MMSI-Nummern, durch Kommas getrennt. Favoriten werden golden dargestellt und nur innerhalb des Radius verfolgt.",
+        "Gib neunstellige MMSI-Nummern durch Kommas getrennt ein, höchstens 20.",
+        "Dezimalgrad, zum Beispiel 42.3601 und -71.0589. Breitengrade südlich des Äquators und Längengrade westlich von Greenwich sind negativ.",
+        "Gib Dezimalgrad ein: Breitengrad von -90 bis 90, Längengrad von -180 bis 180, höchstens 7 Nachkommastellen.",
+        "API-Tokens bestehen aus 16 bis 512 Buchstaben, Ziffern, Bindestrichen, Unterstrichen oder Punkten. Prüfe auf überzählige Zeichen.",
+        "Radar bei Abfahrt zeigen",
+        "Wechsle die Anzeige zum Schiffsradar, wenn ein Lieblingsschiff, das stillstand oder außer Reichweite war, Fahrt aufnimmt.",
         "Wetter",
         "Zeige das lokale Außenwetter auf dem Bildschirm.",
         "Wetterupdates",
@@ -1715,6 +1948,7 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Zeit & Wetter",
         "Flugradar",
         "Regenradar",
+        "Schiffsradar",
         "PM1",
         "PM2.5",
         "PM4",
@@ -1824,6 +2058,37 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Verkeer",
         "Alle vliegtuigen",
         "Alleen militair",
+        "Scheepsradar",
+        "Toont AIS-schepen van Open Waters AIS rond een locatie op een kustkaart. Vereist een gratis Open Waters API-token.",
+        "Scheepsradar",
+        "Toon schepen in de buurt. Zolang dit aan staat, blijft er een verbinding met Open Waters AIS open zodat scheepsnamen en -types verzameld kunnen worden.",
+        "Open Waters API-token",
+        "Plak je API-token",
+        "Opgeslagen. Laat leeg om het te behouden.",
+        "Opgeslagen token verwijderen",
+        "Straal",
+        "Locatie",
+        "Apparaatlocatie",
+        "Aangepast",
+        "Breedtegraad",
+        "Lengtegraad",
+        "Scheepstypes",
+        "Vracht",
+        "Tankers",
+        "Passagiers",
+        "Visserij",
+        "Zeil- en pleziervaart",
+        "Sleep- en dienstvaartuigen",
+        "Snelle vaartuigen",
+        "Overig en onbekend",
+        "Favoriete schepen (MMSI)",
+        "Maximaal 20 negencijferige MMSI-nummers, gescheiden door komma's. Favorieten worden in goud getekend en alleen binnen de straal gevolgd.",
+        "Vul negencijferige MMSI-nummers in, gescheiden door komma's, maximaal 20.",
+        "Decimale graden, bijvoorbeeld 42.3601 en -71.0589. Breedtegraden ten zuiden van de evenaar en lengtegraden ten westen van Greenwich zijn negatief.",
+        "Vul decimale graden in: breedtegraad van -90 tot 90, lengtegraad van -180 tot 180, maximaal 7 decimalen.",
+        "API-tokens bestaan uit 16 tot 512 letters, cijfers, koppeltekens, underscores of punten. Controleer op extra tekens.",
+        "Radar tonen bij vertrek",
+        "Schakel het scherm naar de scheepsradar wanneer een favoriet schip dat stillag of buiten bereik was, gaat varen.",
         "Weer",
         "Toon het lokale buitenweer op het scherm.",
         "Weerupdates",
@@ -1860,6 +2125,7 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Tijd & weer",
         "Vluchtradar",
         "Buienradar",
+        "Scheepsradar",
         "PM1",
         "PM2.5",
         "PM4",
@@ -1969,6 +2235,37 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Trafic",
         "Tous les avions",
         "Militaire seul",
+        "Radar maritime",
+        "Affiche les navires AIS d'Open Waters AIS autour d'une position sur une carte du littoral. Nécessite un jeton API Open Waters gratuit.",
+        "Radar maritime",
+        "Affichez les navires à proximité. Une connexion à Open Waters AIS reste ouverte tant que l'option est activée, afin de recueillir les noms et types des navires.",
+        "Jeton API Open Waters",
+        "Collez votre jeton API",
+        "Enregistré. Laissez vide pour le conserver.",
+        "Supprimer le jeton enregistré",
+        "Rayon",
+        "Position",
+        "Position de l'appareil",
+        "Personnalisée",
+        "Latitude",
+        "Longitude",
+        "Types de navires",
+        "Cargo",
+        "Navire-citerne",
+        "Passagers",
+        "Pêche",
+        "Voile et plaisance",
+        "Remorqueurs et servitude",
+        "Engins à grande vitesse",
+        "Autres et inconnus",
+        "Navires favoris (MMSI)",
+        "Jusqu'à 20 numéros MMSI à neuf chiffres, séparés par des virgules. Les favoris sont affichés en doré et ne sont suivis qu'à l'intérieur du rayon.",
+        "Saisissez des numéros MMSI à neuf chiffres séparés par des virgules, 20 au maximum.",
+        "Degrés décimaux, par exemple 42.3601 et -71.0589. Les latitudes au sud de l'équateur et les longitudes à l'ouest de Greenwich sont négatives.",
+        "Saisissez des degrés décimaux : latitude de -90 à 90, longitude de -180 à 180, 7 décimales au maximum.",
+        "Un jeton API comporte de 16 à 512 lettres, chiffres, tirets, tirets bas ou points. Vérifiez qu'il n'y a pas de caractères en trop.",
+        "Afficher le radar au départ",
+        "Basculez l'écran sur le radar maritime lorsqu'un navire favori qui était à l'arrêt ou hors de portée se met en route.",
         "Météo",
         "Affichez la météo extérieure locale à l’écran.",
         "Mises à jour météo",
@@ -2005,6 +2302,7 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Heure & météo",
         "Radar aérien",
         "Radar de pluie",
+        "Radar maritime",
         "PM1",
         "PM2.5",
         "PM4",
@@ -2114,6 +2412,37 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Forgalom",
         "Összes repülőgép",
         "Csak katonai",
+        "Hajóradar",
+        "Az Open Waters AIS AIS-adatai alapján hajókat mutat egy helyszín körül, partvonaltérképen. Ingyenes Open Waters API-token szükséges.",
+        "Hajóradar",
+        "Közeli hajók megjelenítése. Bekapcsolt állapotban nyitva marad a kapcsolat az Open Waters AIS-val, hogy a hajók neve és típusa összegyűjthető legyen.",
+        "Open Waters API-token",
+        "Illeszd be az API-tokenet",
+        "Elmentve. Hagyd üresen a megtartáshoz.",
+        "Mentett token törlése",
+        "Sugár",
+        "Helyszín",
+        "Eszköz helye",
+        "Egyéni",
+        "Szélesség (Latitude)",
+        "Hosszúság (Longitude)",
+        "Hajótípusok",
+        "Teherhajó",
+        "Tartályhajó",
+        "Utasszállító",
+        "Halászhajó",
+        "Vitorlás és kedvtelési",
+        "Vontató és szolgálati",
+        "Nagysebességű vízi jármű",
+        "Egyéb és ismeretlen",
+        "Kedvenc hajók (MMSI)",
+        "Legfeljebb 20 kilencjegyű MMSI-szám, vesszővel elválasztva. A kedvencek arany színnel jelennek meg, és csak a sugáron belül követi őket az eszköz.",
+        "Kilencjegyű MMSI-számokat adj meg vesszővel elválasztva, legfeljebb 20-at.",
+        "Tizedes fok, például 42.3601 és -71.0589. Az Egyenlítőtől délre eső szélességek és a Greenwichtől nyugatra eső hosszúságok negatívak.",
+        "Tizedes fokot adj meg: szélesség -90 és 90, hosszúság -180 és 180 között, legfeljebb 7 tizedesjeggyel.",
+        "Az API-token 16-512 betűből, számjegyből, kötőjelből, aláhúzásjelből vagy pontból áll. Ellenőrizd, nincs-e benne felesleges karakter.",
+        "Radar megjelenítése induláskor",
+        "A kijelző a hajóradarra vált, amikor egy kedvenc hajó, amely állt vagy hatótávon kívül volt, elindul.",
         "Időjárás",
         "A helyi kültéri időjárás megjelenítése a kijelzőn.",
         "Időjárás frissítések",
@@ -2150,6 +2479,7 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Idő & időjárás",
         "Repülőradar",
         "Csapadékradar",
+        "Hajóradar",
         "PM1",
         "PM2.5",
         "PM4",
@@ -2259,6 +2589,37 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Provoz",
         "Všechna letadla",
         "Pouze vojenská",
+        "Lodní radar",
+        "Zobrazuje plavidla AIS ze služby Open Waters AIS v okolí zvoleného místa na mapě pobřeží. Vyžaduje bezplatný token API Open Waters.",
+        "Lodní radar",
+        "Zobrazovat lodě v okolí. Dokud je funkce zapnutá, zůstává otevřené spojení s Open Waters AIS, aby bylo možné zjišťovat názvy a typy plavidel.",
+        "Token API Open Waters",
+        "Vložte token API",
+        "Uloženo. Ponechte prázdné, chcete-li token zachovat.",
+        "Odstranit uložený token",
+        "Poloměr",
+        "Poloha",
+        "Poloha zařízení",
+        "Vlastní",
+        "Zeměpisná šířka",
+        "Zeměpisná délka",
+        "Typy plavidel",
+        "Nákladní",
+        "Tankery",
+        "Osobní",
+        "Rybářská",
+        "Plachetnice a rekreační",
+        "Remorkéry a servisní",
+        "Rychlá plavidla",
+        "Ostatní a neznámá",
+        "Oblíbená plavidla (MMSI)",
+        "Až 20 devítimístných čísel MMSI oddělených čárkami. Oblíbená plavidla se zobrazují zlatě a sledují se jen uvnitř poloměru.",
+        "Zadejte devítimístná čísla MMSI oddělená čárkami, nejvýše 20.",
+        "Desetinné stupně, například 42.3601 a -71.0589. Zeměpisné šířky jižně od rovníku a délky západně od Greenwiche jsou záporné.",
+        "Zadejte desetinné stupně: šířku od -90 do 90, délku od -180 do 180, nejvýše 7 desetinných míst.",
+        "Token API má 16 až 512 znaků: písmena, číslice, pomlčky, podtržítka nebo tečky. Zkontrolujte, zda neobsahuje nadbytečné znaky.",
+        "Zobrazit radar při vyplutí",
+        "Přepnout displej na lodní radar, když se oblíbené plavidlo, které stálo nebo bylo mimo dosah, dá do pohybu.",
         "Počasí",
         "Zobrazovat na displeji místní venkovní počasí.",
         "Aktualizace počasí",
@@ -2295,6 +2656,7 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Čas & počasí",
         "Letecký radar",
         "Srážkový radar",
+        "Lodní radar",
         "PM1",
         "PM2.5",
         "PM4",
@@ -2404,6 +2766,37 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Traffico",
         "Tutti gli aeromobili",
         "Solo militari",
+        "Radar navale",
+        "Mostra le imbarcazioni AIS di Open Waters AIS intorno a una posizione su una mappa costiera. Richiede un token API gratuito di Open Waters.",
+        "Radar navale",
+        "Mostra le navi nelle vicinanze. Finché è attivo, mantiene aperta una connessione ad Open Waters AIS per raccogliere nomi e tipi delle imbarcazioni.",
+        "Token API Open Waters",
+        "Incolla il tuo token API",
+        "Salvato. Lascia vuoto per mantenerlo.",
+        "Rimuovi il token salvato",
+        "Raggio",
+        "Posizione",
+        "Posizione del dispositivo",
+        "Personalizzata",
+        "Latitudine",
+        "Longitudine",
+        "Tipi di imbarcazione",
+        "Mercantili",
+        "Cisterne",
+        "Passeggeri",
+        "Pesca",
+        "Vela e diporto",
+        "Rimorchiatori e servizio",
+        "Unità veloci",
+        "Altro e sconosciuto",
+        "Imbarcazioni preferite (MMSI)",
+        "Fino a 20 numeri MMSI di nove cifre, separati da virgole. Le preferite sono disegnate in oro e vengono seguite solo all'interno del raggio.",
+        "Inserisci numeri MMSI di nove cifre separati da virgole, al massimo 20.",
+        "Gradi decimali, per esempio 42.3601 e -71.0589. Le latitudini a sud dell'equatore e le longitudini a ovest di Greenwich sono negative.",
+        "Inserisci gradi decimali: latitudine da -90 a 90, longitudine da -180 a 180, al massimo 7 decimali.",
+        "I token API sono composte da 16 a 512 lettere, cifre, trattini, trattini bassi o punti. Controlla che non ci siano caratteri in più.",
+        "Mostra il radar alla partenza",
+        "Passa al radar navale quando un'imbarcazione preferita che era ferma o fuori portata si mette in moto.",
         "Meteo",
         "Mostra il meteo locale esterno sul display.",
         "Aggiornamenti meteo",
@@ -2440,6 +2833,7 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Ora & meteo",
         "Radar voli",
         "Radar pioggia",
+        "Radar navale",
         "PM1",
         "PM2.5",
         "PM4",
@@ -2549,6 +2943,37 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Trafic",
         "Toate aeronavele",
         "Doar militar",
+        "Radar naval",
+        "Afișează navele AIS de la Open Waters AIS în jurul unei locații, pe o hartă a coastei. Necesită un token API Open Waters gratuit.",
+        "Radar naval",
+        "Afișează navele din apropiere. Cât timp este activat, păstrează deschisă o conexiune la Open Waters AIS pentru a colecta numele și tipurile navelor.",
+        "Token API Open Waters",
+        "Lipește tokenul API",
+        "Salvat. Lasă gol pentru a-l păstra.",
+        "Șterge tokenul salvat",
+        "Rază",
+        "Locație",
+        "Locația dispozitivului",
+        "Personalizată",
+        "Latitudine",
+        "Longitudine",
+        "Tipuri de nave",
+        "Marfă",
+        "Nave cisternă",
+        "Pasageri",
+        "Pescuit",
+        "Velier și agrement",
+        "Remorchere și servicii",
+        "Ambarcațiuni rapide",
+        "Altele și necunoscute",
+        "Nave favorite (MMSI)",
+        "Până la 20 de numere MMSI de nouă cifre, separate prin virgule. Favoritele sunt desenate cu auriu și sunt urmărite doar în interiorul razei.",
+        "Introdu numere MMSI de nouă cifre separate prin virgule, cel mult 20.",
+        "Grade zecimale, de exemplu 42.3601 și -71.0589. Latitudinile la sud de ecuator și longitudinile la vest de Greenwich sunt negative.",
+        "Introdu grade zecimale: latitudine între -90 și 90, longitudine între -180 și 180, cel mult 7 zecimale.",
+        "Tokenurile API au între 16 și 512 litere, cifre, cratime, liniuțe de subliniere sau puncte. Verifică dacă există caractere în plus.",
+        "Afișează radarul la plecare",
+        "Comută ecranul pe radarul naval când o navă favorită care stătea pe loc sau era în afara razei pornește.",
         "Vreme",
         "Afișează vremea locală de afară pe ecran.",
         "Actualizări meteo",
@@ -2585,6 +3010,7 @@ inline SetupPageText setup_page_text(AirDot::UiLanguage language) {
         "Ora & vremea",
         "Radar avioane",
         "Radar de precipitații",
+        "Radar naval",
         "PM1",
         "PM2.5",
         "PM4",
@@ -2738,6 +3164,37 @@ inline void append_setup_page_translation_json(std::string &html, AirDot::UiLang
   append_json_field_(html, "flight_radar_traffic_label", text.flight_radar_traffic_label, first);
   append_json_field_(html, "flight_radar_traffic_all_label", text.flight_radar_traffic_all_label, first);
   append_json_field_(html, "flight_radar_traffic_military_label", text.flight_radar_traffic_military_label, first);
+  append_json_field_(html, "ship_radar_title", text.ship_radar_title, first);
+  append_json_field_(html, "ship_radar_note", text.ship_radar_note, first);
+  append_json_field_(html, "ship_radar_enabled_title", text.ship_radar_enabled_title, first);
+  append_json_field_(html, "ship_radar_enabled_description", text.ship_radar_enabled_description, first);
+  append_json_field_(html, "ship_radar_api_key_label", text.ship_radar_api_key_label, first);
+  append_json_field_(html, "ship_radar_api_key_placeholder", text.ship_radar_api_key_placeholder, first);
+  append_json_field_(html, "ship_radar_api_key_saved_placeholder", text.ship_radar_api_key_saved_placeholder, first);
+  append_json_field_(html, "ship_radar_api_key_clear_label", text.ship_radar_api_key_clear_label, first);
+  append_json_field_(html, "ship_radar_range_label", text.ship_radar_range_label, first);
+  append_json_field_(html, "ship_radar_location_label", text.ship_radar_location_label, first);
+  append_json_field_(html, "ship_radar_location_device_label", text.ship_radar_location_device_label, first);
+  append_json_field_(html, "ship_radar_location_custom_label", text.ship_radar_location_custom_label, first);
+  append_json_field_(html, "ship_radar_latitude_label", text.ship_radar_latitude_label, first);
+  append_json_field_(html, "ship_radar_longitude_label", text.ship_radar_longitude_label, first);
+  append_json_field_(html, "ship_radar_categories_label", text.ship_radar_categories_label, first);
+  append_json_field_(html, "ship_radar_cat_cargo_label", text.ship_radar_cat_cargo_label, first);
+  append_json_field_(html, "ship_radar_cat_tanker_label", text.ship_radar_cat_tanker_label, first);
+  append_json_field_(html, "ship_radar_cat_passenger_label", text.ship_radar_cat_passenger_label, first);
+  append_json_field_(html, "ship_radar_cat_fishing_label", text.ship_radar_cat_fishing_label, first);
+  append_json_field_(html, "ship_radar_cat_pleasure_label", text.ship_radar_cat_pleasure_label, first);
+  append_json_field_(html, "ship_radar_cat_service_label", text.ship_radar_cat_service_label, first);
+  append_json_field_(html, "ship_radar_cat_high_speed_label", text.ship_radar_cat_high_speed_label, first);
+  append_json_field_(html, "ship_radar_cat_other_label", text.ship_radar_cat_other_label, first);
+  append_json_field_(html, "ship_radar_favorites_label", text.ship_radar_favorites_label, first);
+  append_json_field_(html, "ship_radar_favorites_help", text.ship_radar_favorites_help, first);
+  append_json_field_(html, "ship_radar_favorites_invalid", text.ship_radar_favorites_invalid, first);
+  append_json_field_(html, "ship_radar_coordinates_help", text.ship_radar_coordinates_help, first);
+  append_json_field_(html, "ship_radar_coordinates_invalid", text.ship_radar_coordinates_invalid, first);
+  append_json_field_(html, "ship_radar_api_key_invalid", text.ship_radar_api_key_invalid, first);
+  append_json_field_(html, "ship_radar_alert_title", text.ship_radar_alert_title, first);
+  append_json_field_(html, "ship_radar_alert_description", text.ship_radar_alert_description, first);
   append_json_field_(html, "weather_title", text.weather_title, first);
   append_json_field_(html, "weather_note", text.weather_note, first);
   append_json_field_(html, "weather_sync_title", text.weather_sync_title, first);
@@ -2774,6 +3231,7 @@ inline void append_setup_page_translation_json(std::string &html, AirDot::UiLang
   append_json_field_(html, "auto_page_screen_time_weather_label", text.auto_page_screen_time_weather_label, first);
   append_json_field_(html, "auto_page_screen_flight_radar_label", text.auto_page_screen_flight_radar_label, first);
   append_json_field_(html, "auto_page_screen_weather_radar_label", text.auto_page_screen_weather_radar_label, first);
+  append_json_field_(html, "auto_page_screen_ship_radar_label", text.auto_page_screen_ship_radar_label, first);
   append_json_field_(html, "auto_page_screen_pm1_label", text.auto_page_screen_pm1_label, first);
   append_json_field_(html, "auto_page_screen_pm25_label", text.auto_page_screen_pm25_label, first);
   append_json_field_(html, "auto_page_screen_pm4_label", text.auto_page_screen_pm4_label, first);
